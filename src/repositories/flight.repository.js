@@ -60,7 +60,7 @@ class FlightRepository extends CrudRepository {
 
         const flight = await Flight.findByPk(flightId);
 
-        if(decrease) {
+        if(+decrease) {
             await flight.decrement('totalSeats', { by: seats });
         
         }else {
