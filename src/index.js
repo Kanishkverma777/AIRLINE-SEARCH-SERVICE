@@ -11,5 +11,5 @@ app.use(express.urlencoded({ extended: true })); // to parse the incoming reques
 app.use('/api', apiRoutes); 
 
 app.listen(serverConfig.PORT, () => {
-  console.log(`Server is running on port ${serverConfig.PORT}`);
+  console.log(`Airline Service Server is running on port ${serverConfig.PORT}`);
 });
