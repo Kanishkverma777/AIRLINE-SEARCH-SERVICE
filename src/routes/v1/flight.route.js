@@ -33,6 +33,15 @@ router.get('/:id', FlightController.getFlight);
 
 /**
  * api : /api/v1/flights/:id/seats
+ * method : GET
+ * access : PUBLIC
+ * description : get all seats for a flight by id
+ */
+
+router.get('/:id/seats', FlightController.getFlightSeats);
+
+/**
+ * api : /api/v1/flights/:id/seats
  * method : PATCH
  * access : PUBLIC
  * description : update the remaining seats of a flight by id

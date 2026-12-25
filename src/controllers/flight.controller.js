@@ -108,9 +108,31 @@ async function updateSeats( req ,res ){
 
 }
 
+/**
+ * GET : /flights/:id/seats
+ * req-params : { id : 1 }
+ */
+
+async function getFlightSeats(req, res) {
+
+    try{ 
+
+        const seats = await FlightService.getFlightSeats(req.params.id);
+        return res
+                .status(StatusCodes.OK)
+                .json({ ...successResponse, data: seats });
+
+    }catch(error){
+        return res
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
+    }
+}
+
 module.exports = {
     createFlight,
     getAllFlights,
     getFlight,
-    updateSeats
+    updateSeats,
+    getFlightSeats
 }

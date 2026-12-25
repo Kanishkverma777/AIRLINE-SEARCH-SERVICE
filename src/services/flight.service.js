@@ -1,6 +1,7 @@
-const { FlightRepository } = require('../repositories');
+const { FlightRepository, SeatRepository } = require('../repositories');
 const AppError = require('../utils/errors/app.error');
 const flightRepository = new FlightRepository();
+const seatRepository = new SeatRepository();
 const { StatusCodes } = require('http-status-codes');
 const { compareTime } = require('../utils/helpers/dateTime.helper');
 const { Op } = require('sequelize');
@@ -139,9 +140,33 @@ async function updateSeats(data) {
 
 }
 
+// To get seats for a specific flight based on its airplane
+
+async function getFlightSeats(flightId) {
+
+    try {
+
+        const flight = await flightRepository.get(flightId);
+        const seats = await seatRepository.getSeatsByAirplaneId(flight.airplaneId);
+        return {
+            flightId: flight.id,
+            airplaneId: flight.airplaneId,
+            seats
+        };
+
+    } catch (error) {
+        if (error.statusCode == StatusCodes.NOT_FOUND) {
+            throw new AppError('The flight you requested is not available', StatusCodes.NOT_FOUND);
+        }
+        throw new AppError('Cannot fetch seats for the flight', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+
+}
+
 module.exports = {
     createFlight,
     getAllFlights,
     getFlight,
-    updateSeats
+    updateSeats,
+    getFlightSeats
 }
