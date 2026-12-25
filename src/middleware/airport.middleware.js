@@ -4,27 +4,33 @@ const AppError = require('../utils/errors/app.error');
 
 function validateCreateRequest(req, res, next) {
     if( !req.body.name ){
-        errorResponse.message = 'Something went wrong while creating the airport';
-        errorResponse.error = new AppError(['name not found in the incoming request in the correct form'], StatusCodes.BAD_REQUEST);
         return res
                 .status(StatusCodes.BAD_REQUEST)
-                .json(errorResponse);
+                .json({
+                    ...errorResponse,
+                    message: 'Something went wrong while creating the airport',
+                    error: new AppError(['name not found in the incoming request in the correct form'], StatusCodes.BAD_REQUEST)
+                });
     }
 
     if( !req.body.code ){
-        errorResponse.message = 'Something went wrong while creating the airport';
-        errorResponse.error = new AppError(['code not found in the incoming request in the correct form'], StatusCodes.BAD_REQUEST);
         return res
                 .status(StatusCodes.BAD_REQUEST)
-                .json(errorResponse);
+                .json({
+                    ...errorResponse,
+                    message: 'Something went wrong while creating the airport',
+                    error: new AppError(['code not found in the incoming request in the correct form'], StatusCodes.BAD_REQUEST)
+                });
     }
 
     if( !req.body.cityId ){
-        errorResponse.message = 'Something went wrong while creating the airport';
-        errorResponse.error = new AppError(['cityId not found in the incoming request in the correct form'], StatusCodes.BAD_REQUEST);
         return res
                 .status(StatusCodes.BAD_REQUEST)
-                .json(errorResponse);
+                .json({
+                    ...errorResponse,
+                    message: 'Something went wrong while creating the airport',
+                    error: new AppError(['cityId not found in the incoming request in the correct form'], StatusCodes.BAD_REQUEST)
+                });
     }
     
     next();

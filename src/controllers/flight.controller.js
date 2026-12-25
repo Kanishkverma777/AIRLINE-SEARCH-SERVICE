@@ -24,18 +24,15 @@ async function createFlight(req, res) {
             totalSeats : req.body.totalSeats
         });
 
-        successResponse.data = flight;
-
         return res
                 .status(StatusCodes.CREATED)
-                .json( successResponse );
+                .json({ ...successResponse, data: flight });
 
     } catch(error){ 
 
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }  
 }
 
@@ -50,16 +47,14 @@ async function getAllFlights(req, res) {
     try{ 
 
         const flights = await FlightService.getAllFlights(req.query);
-        successResponse.data = flights;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: flights });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -73,16 +68,14 @@ async function getFlight(req, res) {
     try{ 
 
         const flight = await FlightService.getFlight(req.params.id);
-        successResponse.data = flight;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: flight });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -101,17 +94,15 @@ async function updateSeats( req ,res ){
             seats : req.body.seats,
             decrease : req.body.decrease
         });
-        successResponse.data = response;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: response });
 
     }catch(error){
 
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     
     };
 

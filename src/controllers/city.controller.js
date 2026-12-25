@@ -17,18 +17,15 @@ async function createCity(req, res) {
             state : req.body.state,
             country : req.body.country
         });
-        successResponse.data = city;
-
         return res
                 .status(StatusCodes.CREATED)
-                .json( successResponse );
+                .json({ ...successResponse, data: city });
 
     } catch(error){ 
 
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }  
 }
 
@@ -41,16 +38,14 @@ async function getAllCities(req, res) {
     try{ 
 
         const cities = await CityService.getAllCities();
-        successResponse.data = cities;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: cities });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -64,16 +59,14 @@ async function getCity(req, res) {
     try{ 
 
         const city = await CityService.getCity(req.params.id);
-        successResponse.data = city;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: city });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -87,16 +80,14 @@ async function destroyCity(req, res) {
     try{ 
 
         const response = await CityService.destroyCity(req.params.id);
-        successResponse.data = response;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: response });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -114,16 +105,14 @@ async function updateCity(req, res) {
             req.params.id , 
             req.body
         );
-        successResponse.data = response;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: response });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 

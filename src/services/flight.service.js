@@ -12,12 +12,12 @@ const { Op } = require('sequelize');
 async function createFlight(data) {
 
     // Validate departure and arrival time
-        if (!compareTime(data.departureTime, data.arrivalTime)) {
-            throw new AppError(
-                'Arrival time must be after departure time',
-                StatusCodes.BAD_REQUEST
-            );
-        }
+    if (!compareTime(data.departureTime, data.arrivalTime)) {
+        throw new AppError(
+            'Arrival time must be after departure time',
+            StatusCodes.BAD_REQUEST
+        );
+    }
 
     try {
 
@@ -29,14 +29,13 @@ async function createFlight(data) {
 
         if (error.name == 'SequelizeValidationError' || error.name == 'SequelizeUniqueConstraintError' || error.name == 'SequelizeForeignKeyConstraintError') {
 
-            let explanation = [];
-            error.errors.forEach((err) => {
-                explanation.push(err.message);
-            });
+            const explanation = Array.isArray(error.errors)
+                ? error.errors.map((err) => err.message)
+                : [`Invalid reference: ${Array.isArray(error.fields) ? error.fields.join(', ') : 'foreign key constraint failed'}`];
 
             throw new AppError(explanation, StatusCodes.BAD_REQUEST);
         }
-        
+
         throw new AppError('Cannnot create a new flight object', StatusCodes.INTERNAL_SERVER_ERROR);
     }
 }
@@ -48,12 +47,12 @@ async function getAllFlights(query) {
 
     let customFilter = {};
     let sortFilter = [];
-    let endingTripDate = ' 23:59:59' ;
+    let endingTripDate = ' 23:59:59';
 
     // trips => DEL-BLR
 
     if (query.trips) {
-        [departureAirportId, arrivalAirportId] = query.trips.split('-');
+        const [departureAirportId, arrivalAirportId] = query.trips.split('-');
         customFilter.departureAirportId = departureAirportId;
         customFilter.arrivalAirportId = arrivalAirportId;
     }
@@ -61,7 +60,7 @@ async function getAllFlights(query) {
     // price => 1000-5000
 
     if (query.price) {
-        [minPrice, maxPrice] = query.price.split('-');
+        const [minPrice, maxPrice] = query.price.split('-');
         customFilter.price = {
             [Op.between]: [minPrice, (maxPrice == undefined ? 100000 : maxPrice)],
         };
@@ -76,61 +75,64 @@ async function getAllFlights(query) {
     }
 
     // date => 2026-12-05
-    
+
     if (query.tripDate) {
         customFilter.departureTime = {
-            [Op.between]: [query.tripDate, query.tripDate + endingTripDate ]
+            [Op.between]: [query.tripDate, query.tripDate + endingTripDate]
         };
     }
 
     // sort => price_asc or price_desc
-    
+
     if (query.sort) {
         const params = query.sort.split(',');
         const sortFilters = params.map((param) => param.split('_'));
         sortFilter = sortFilters;
     }
 
-    try {    
-        
-        const flights = await flightRepository.getAllFlights(customFilter , sortFilter);
+    try {
+
+        const flights = await flightRepository.getAllFlights(customFilter, sortFilter);
         return flights;
 
-    }catch(error) {
+    } catch (error) {
         throw new AppError('Cannnot fetch all flights', StatusCodes.INTERNAL_SERVER_ERROR);
     }
 
-} 
+}
 
 // To get a single flight object from the database
 
 async function getFlight(id) {
 
-    try {    
-        
-        const flight = await flightRepository.get(id);
-        return flight ;
+    try {
 
-    }catch(error) {
-        if( error.statusCode == StatusCodes.NOT_FOUND) {
+        const flight = await flightRepository.get(id);
+        return flight;
+
+    } catch (error) {
+        if (error.statusCode == StatusCodes.NOT_FOUND) {
             throw new AppError('The flight you requested is not available', error.statusCode);
         }
         throw new AppError('Cannnot fetch all flights', StatusCodes.INTERNAL_SERVER_ERROR);
     }
-    
-} 
+
+}
 
 // To update the remaining seats of a flight object in the database
 
-async function updateSeats(data){
+async function updateSeats(data) {
 
-    try{
+    try {
 
-        const response = await flightRepository.updateRemaingSeats(data.flightId , data.seats , data.decrease);
-        return response ;
+        const response = await flightRepository.updateRemaingSeats(data.flightId, data.seats, data.decrease);
+        return response;
 
-    }catch(error){
+    } catch (error) {
 
+        if (error instanceof AppError) {
+            throw error;
+        }
         console.log(error);
         throw new AppError('Cannot update the remaining seats', StatusCodes.INTERNAL_SERVER_ERROR);
     }

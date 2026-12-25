@@ -20,18 +20,15 @@ async function createAirport(req, res) {
             country : req.body.country
         });
 
-        successResponse.data = airport;
-
         return res
                 .status(StatusCodes.CREATED)
-                .json( successResponse );
+                .json({ ...successResponse, data: airport });
 
     } catch(error){ 
 
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }  
 }
 
@@ -44,16 +41,14 @@ async function getAllAirports(req, res) {
     try{ 
 
         const airports = await AirportService.getAllAirports();
-        successResponse.data = airports;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: airports });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -67,16 +62,14 @@ async function getAirport(req, res) {
     try{ 
 
         const airport = await AirportService.getAirport(req.params.id);
-        successResponse.data = airport;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: airport });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -90,16 +83,14 @@ async function destroyAirport(req, res) {
     try{ 
 
         const response = await AirportService.destroyAirport(req.params.id);
-        successResponse.data = response;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: response });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -117,16 +108,14 @@ async function updateAirport(req, res) {
             req.params.id , 
             req.body
         );
-        successResponse.data = response;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: response });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 

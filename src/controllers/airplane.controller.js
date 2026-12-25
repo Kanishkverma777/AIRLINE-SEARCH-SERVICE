@@ -16,17 +16,15 @@ async function createAirplane(req, res) {
             model_no : req.body.model_no,
             capacity : req.body.capacity
         });
-        successResponse.data = airplane;
         return res
                 .status(StatusCodes.CREATED)
-                .json( successResponse );
+                .json({ ...successResponse, data: airplane });
 
     } catch(error){ 
 
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }  
 }
 
@@ -39,16 +37,14 @@ async function getAllAirplanes(req, res) {
     try{ 
 
         const airplanes = await AirplaneService.getAllAirplanes();
-        successResponse.data = airplanes;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: airplanes });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -62,16 +58,14 @@ async function getAirplane(req, res) {
     try{ 
 
         const airplanes = await AirplaneService.getAirplane(req.params.id);
-        successResponse.data = airplanes;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: airplanes });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -85,16 +79,14 @@ async function destroyAirplane(req, res) {
     try{ 
 
         const response = await AirplaneService.destroyAirplane(req.params.id);
-        successResponse.data = response;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: response });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
@@ -112,16 +104,14 @@ async function updateAirplane(req, res) {
             req.params.id , 
             req.body
         );
-        successResponse.data = response;
         return res
                 .status(StatusCodes.OK)
-                .json( successResponse );
+                .json({ ...successResponse, data: response });
 
     }catch(error){
-        errorResponse.error = error;
         return res
-                .status(error.statusCode)
-                .json( errorResponse );
+                .status(error.statusCode || StatusCodes.INTERNAL_SERVER_ERROR)
+                .json({ ...errorResponse, error });
     }
 }
 
